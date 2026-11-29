@@ -1,5 +1,5 @@
 // Interfaccia dell'app. La logica sta in core/ (testata); qui solo DOM ed eventi.
-import { createStore, memoryStorage } from "./core/store.js";
+import { createStore, memoryStorage, validateBackup } from "./core/store.js";
 import { parseDeck, parseFile, serializeDeck, toCSV } from "./core/parser.js";
 import { checkAnswer } from "./core/checker.js";
 import { buildSession, orient, MIX_SIZE } from "./core/session.js";
@@ -108,8 +108,31 @@ function home() {
       <div class="deck"><button class="deck-main" data-action="study" data-id="DUE"><span class="num due">⏰</span><span class="info"><span class="t">Da ripassare oggi (tutti i mazzi)</span><span class="m">${dueAll} carte scadute o nuove · scatole di Leitner</span></span></button></div>
       <button class="link" data-action="reset-all">Azzera tutti i progressi</button>`;
   }
+  h += `<h2>Backup</h2>
+    <p class="m">Mazzi, progressi e impostazioni in un solo file .json. Salvalo ogni tanto: i dati stanno solo su questo computer.</p>
+    <div class="actions">
+      <button class="btn ghost" data-action="backup">Salva backup</button>
+      <label class="btn ghost">Ripristina backup<input type="file" accept=".json,application/json" data-action="restore" hidden></label>
+    </div>`;
   app.innerHTML = h;
   window.scrollTo(0, 0);
+}
+
+async function restoreFile(file) {
+  let data;
+  const text = await file.text();
+  try {
+    data = validateBackup(text);
+  } catch (err) {
+    toast(err.message);
+    return;
+  }
+  const cards = data.decks.reduce((n, d) => n + d.cards.length, 0);
+  const ok = await confirmBox("Ripristinare il backup?", `Il backup contiene ${pl(data.decks.length, "mazzo", "mazzi")} e ${pl(cards, "carta", "carte")}. Sostituirà tutti i mazzi e i progressi di adesso.`, "Ripristina");
+  if (!ok) return;
+  store.importBackup(text);
+  toast("Backup ripristinato.");
+  home();
 }
 
 // ---------- EDITOR ----------
@@ -311,6 +334,11 @@ app.addEventListener("click", async (e) => {
       const d = store.getDeck(id);
       return download(fileSafe(d.name) + ".csv", toCSV(d.cards) + "\n", "text/csv");
     }
+    case "backup": {
+      const day = new Date().toISOString().slice(0, 10);
+      download(`flashcard-backup-${day}.json`, JSON.stringify(store.exportBackup(), null, 1), "application/json");
+      return toast("Backup salvato.");
+    }
     case "reset-deck":
       if (await confirmBox("Azzerare i progressi del mazzo?", "Tutte le carte torneranno nuove.", "Azzera")) {
         store.resetProgress(id);
@@ -336,6 +364,10 @@ app.addEventListener("click", async (e) => {
 });
 
 app.addEventListener("change", (e) => {
+  if (e.target.matches("[data-action=restore]") && e.target.files[0]) {
+    restoreFile(e.target.files[0]);
+    e.target.value = "";
+  }
   if (e.target.matches("[data-action=import]") && e.target.files[0]) {
     importFile(e.target.files[0]);
     e.target.value = "";
@@ -376,7 +408,9 @@ document.addEventListener("dragover", (e) => e.preventDefault());
 document.addEventListener("drop", (e) => {
   e.preventDefault();
   const file = e.dataTransfer?.files?.[0];
-  if (file) importFile(file);
+  if (!file) return;
+  if (/\.json$/i.test(file.name)) restoreFile(file);
+  else importFile(file);
 });
 
 // Offline e installazione (solo quando servita via http/https; in Electron non serve).

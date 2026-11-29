@@ -1,11 +1,11 @@
 {
   "name": "flashcard-pwa",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Flashcard per studiare qualunque argomento: PWA installabile e app desktop (Electron).",
   "type": "module",
   "main": "electron/main.cjs",
   "author": "Elena Sorrentino",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "test": "node --test \"test/*.test.js\"",

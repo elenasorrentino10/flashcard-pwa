@@ -1,6 +1,6 @@
 // Service worker: tiene in cache i file dell'app per usarla offline.
 // Cambia VERSION quando modifichi i file, così la cache si aggiorna.
-const VERSION = "fc-v0.1.0";
+const VERSION = "fc-v0.1.1";
 const FILES = [
   "./", "./index.html", "./styles.css", "./app.js", "./samples.js", "./manifest.webmanifest",
   "./core/parser.js", "./core/checker.js", "./core/session.js", "./core/leitner.js", "./core/store.js",
