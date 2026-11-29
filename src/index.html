@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<title>Flashcard</title>
+<meta name="description" content="Flashcard per studiare qualunque argomento, anche offline.">
+<meta name="theme-color" content="#2f8f9d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <button class="back" id="back" hidden aria-label="Torna ai mazzi">‹</button>
+    <div>
+      <h1 id="htitle">Flashcard</h1>
+      <div class="sub" id="hsub"></div>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true">
+  <div class="box">
+    <b data-title></b>
+    <p data-text></p>
+    <button class="btn grey" data-cancel>Annulla</button>
+    <button class="btn danger" data-ok>Conferma</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

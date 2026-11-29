@@ -1,0 +1,35 @@
+{
+  "name": "flashcard-pwa",
+  "version": "0.1.0",
+  "description": "Flashcard per studiare qualunque argomento: PWA installabile e app desktop (Electron).",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "author": "Elena Sorrentino",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "serve": "npx --yes serve@14 src -l 5173",
+    "start": "electron .",
+    "icons": "node scripts/make-icons.mjs",
+    "screenshots": "electron scripts/screenshots.cjs",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "io.github.elenasorrentino10.flashcard",
+    "productName": "Flashcard",
+    "files": ["electron/**", "src/**", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Flashcard-Setup-${version}.exe"
+    }
+  }
+}
