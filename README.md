@@ -1,10 +1,12 @@
 # Flashcard
 
-![status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange) ![license: MIT](https://img.shields.io/badge/license-MIT-blue)
+![status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange) [![test](https://github.com/elenasorrentino10/flashcard-pwa/actions/workflows/test.yml/badge.svg)](https://github.com/elenasorrentino10/flashcard-pwa/actions/workflows/test.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 > **Work in progress.** This repository is public while it is still being built, so features and docs may change.
 
 **The problem:** reviewing any subject with flashcards, using your own decks, offline and without an account.
+
+**Try it online:** https://elenasorrentino10.github.io/flashcard-pwa/ (works in the browser; in Chrome or Edge you can also install it as an app).
 
 ![Home screen with the decks](docs/home.png)
 
@@ -59,6 +61,8 @@ All the logic lives in `src/core/`: plain modules with no DOM, tested in Node. T
 
 ## Install
 
+**In the browser (any system):** open the [live demo](https://elenasorrentino10.github.io/flashcard-pwa/) and choose "Install app" in Chrome or Edge. After the first load it works offline.
+
 **Windows:** download `Flashcard-Setup-<version>.exe` from the [latest release](../../releases/latest) and run it. The installer is not signed, so Windows SmartScreen may show a warning: choose "More info" → "Run anyway".
 
 ## Run from source
@@ -85,7 +89,7 @@ Open the address in Chrome or Edge and choose "Install app" from the address bar
 - **Data stays on your computer only**, in the app's (or browser's) localStorage. There is no sync between devices. If you clear browser data (PWA) or uninstall the app together with its data, decks and progress are lost: save a backup now and then.
 - **The installer is not signed** and weighs about 80 MB, because Electron bundles Chromium. A lighter version is planned (see below).
 - **The installer is Windows only for now.** On macOS and Linux you can use `npm start` or the PWA.
-- **Tests have only been run on Windows.** The logic does not depend on the operating system, but macOS and Linux are not verified yet.
+- **Tests cover the logic, not the interface.** They run on Windows, macOS and Linux with GitHub Actions; the user interface was checked by hand on Windows only.
 - **The tolerant check uses simple rules**, not language analysis:
   - alternatives are split only if every piece has at most 3 words, so a sentence with a comma is not broken up;
   - only Italian and English articles are recognised;
@@ -99,10 +103,9 @@ Open the address in Chrome or Edge and choose "Install app" from the address bar
 Not done yet, in order of priority:
 
 1. **Lighter version with Tauri.** Tauri uses the browser already in the system (WebView2 on Windows), so the installer would be a few MB and use less memory. The code in `src/` stays the same; only the shell changes.
-2. **Automatic tests on Windows, macOS and Linux** with GitHub Actions on every push.
-3. **macOS (and Linux) installer.**
-4. **Signed installer**, only if the app is distributed to others, to remove the SmartScreen warning.
-5. Statistics over time, deck sync, decks generated from notes with an LLM.
+2. **macOS (and Linux) installer.**
+3. **Signed installer**, only if the app is distributed to others, to remove the SmartScreen warning.
+4. Statistics over time, deck sync, decks generated from notes with an LLM.
 
 ## License
 
