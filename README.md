@@ -82,3 +82,13 @@ Poi in Chrome o Edge apri l'indirizzo e scegli "Installa app" dalla barra degli 
 - **Formato a righe:** un `|` dentro un campo diventa `/` quando il mazzo viene salvato.
 - **Leitner semplificato:** gli intervalli sono fissi e non c'è un limite di carte nuove al giorno.
 - **Niente statistiche nel tempo:** l'app non mostra grafici o storico.
+
+## Sviluppi futuri
+
+Non ancora fatti, in ordine di priorità:
+
+1. **Versione leggera con Tauri.** Oggi l'installer pesa circa 80 MB perché Electron include un browser intero. Tauri usa il browser già presente nel sistema (WebView2 su Windows): installer di pochi MB e meno memoria occupata. Il codice in `src/` resta lo stesso, cambia solo il guscio.
+2. **Test automatici su Windows, macOS e Linux** con GitHub Actions a ogni push. Oggi i test girano solo in locale su Windows; la logica non dipende dal sistema operativo, ma su macOS e Linux non è ancora verificata.
+3. **Installer per macOS** (e Linux).
+4. **Firma digitale dell'installer**, solo se l'app verrà distribuita ad altri, per togliere l'avviso di Windows SmartScreen.
+5. Statistiche nel tempo, backup o sincronizzazione dei mazzi, creazione dei mazzi dagli appunti con un LLM.
