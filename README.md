@@ -67,7 +67,7 @@ All the logic lives in `src/core/`: plain modules with no DOM, tested in Node. T
 
 ## Run from source
 
-You need [Node.js](https://nodejs.org/) 20 or later.
+You need [Node.js](https://nodejs.org/) 22 or later.
 
 ```bash
 npm install          # downloads Electron and electron-builder
