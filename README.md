@@ -1,5 +1,9 @@
 # Flashcard
 
+![status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange) ![license: MIT](https://img.shields.io/badge/license-MIT-blue)
+
+> **Work in progress.** This repository is public while it is still being built, so features and docs may change.
+
 **The problem:** reviewing any subject with flashcards, using your own decks, offline and without an account.
 
 ![Home screen with the decks](docs/home.png)
