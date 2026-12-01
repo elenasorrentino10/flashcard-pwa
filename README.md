@@ -1,6 +1,6 @@
 # Flashcard
 
-![version: v0.1](https://img.shields.io/badge/version-v0.1-blue)) [![test](https://github.com/elenasorrentino10/flashcard-pwa/actions/workflows/test.yml/badge.svg)](https://github.com/elenasorrentino10/flashcard-pwa/actions/workflows/test.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue)
+![version: v0.1](https://img.shields.io/badge/version-v0.1-blue) [![test](https://github.com/elenasorrentino10/flashcard-pwa/actions/workflows/test.yml/badge.svg)](https://github.com/elenasorrentino10/flashcard-pwa/actions/workflows/test.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 > **Status: v0.1.** Complete and tested for this version. Limits and next steps are listed below.
 
