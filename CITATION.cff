@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Flashcard (flashcard-pwa): offline flashcards with your own decks, tolerant answer checking and Leitner spaced repetition, as a PWA and a desktop app"
+type: software
+authors:
+  - family-names: Sorrentino
+    given-names: Elena
+version: 0.1.1
+date-released: 2026-11-29
+repository-code: "https://github.com/elenasorrentino10/flashcard-pwa"
+url: "https://elenasorrentino10.github.io/flashcard-pwa/"
+license: MIT
+abstract: >-
+  Offline flashcard app with user-made decks (front|back|note lines, CSV/TSV
+  import and export, JSON backup), two study modes with a rule-based tolerant
+  answer check, and a 5-box Leitner spaced-repetition schedule. The same
+  plain-JavaScript core runs as an installable PWA and as an Electron desktop
+  app; the logic is unit-tested with node:test. Interface in Italian.
+keywords:
+  - flashcards
+  - spaced repetition
+  - Leitner system
+  - progressive web app
+  - offline-first
+  - Electron
+  - JavaScript

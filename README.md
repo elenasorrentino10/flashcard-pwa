@@ -16,6 +16,34 @@
 
 It started as a small page I built to study English vocabulary. This version is generic: you create the decks. The interface is in Italian.
 
+## Key terms, one line each
+
+| Term | What it means here |
+|---|---|
+| **PWA** (progressive web app) | A web page that can be installed like an app and works offline after the first visit. |
+| **Service worker** | A small script the browser keeps in the background; it caches the app files so they load without a network (`sw.js`). |
+| **localStorage** | Storage inside the browser (or the Electron window) on your computer. No server, no account. |
+| **Electron** | A desktop shell that bundles a browser engine (Chromium) to run a web app as a Windows program. |
+| **Tauri** | An alternative shell that uses the browser engine already in the system, so installers are much smaller. |
+| **Spaced repetition** | Reviewing a card just before you would forget it, with growing intervals. |
+| **Leitner system** | The simplest spaced-repetition scheme: cards move between boxes, and each box has a fixed review interval. |
+| **Tolerant check** | Comparing the typed answer with the card after normalising case, punctuation, articles and hints, instead of requiring an exact match. |
+| **Pure core modules** | Logic with no access to the page (DOM), so it can be tested in Node without a browser. |
+
+## What exists, what is partial, what is not claimed
+
+| Part | Status | Note |
+|---|---|---|
+| Own decks, import/export (`.txt`, `.csv`, `.tsv`), backup and restore | done | tested in Node |
+| Flip and Type modes, tolerant check, Leitner boxes, filters, mix | done | tested in Node |
+| PWA with offline use; Windows installer (Electron) | done | installer not signed |
+| Interface | partial | checked by hand on Windows only; no automated UI tests |
+| macOS / Linux installer | planned | for now `npm start` or the PWA |
+| Sync between devices, statistics over time | not built | see [Future work](#future-work) |
+| Language understanding (synonyms, typos) | not claimed | the check uses simple rules; you give the final grade |
+
+There are no learning metrics: the app has not been measured on retention or study time. Tests check correctness of the logic, not learning outcomes.
+
 ## How it works
 
 - **Your own decks.** You create, edit and delete them inside the app. Each card is one line, `front|back|note`, and the note is optional.
@@ -58,6 +86,27 @@ test/               tests with node:test, no libraries
 ```
 
 All the logic lives in `src/core/`: plain modules with no DOM, tested in Node. The same code runs as a PWA in the browser and as a desktop app in Electron.
+
+## Trade-offs
+
+| Choice | What it buys | What it costs |
+|---|---|---|
+| No account, data in localStorage | private, works offline, nothing to host | no sync; clearing browser data deletes decks unless you keep a backup |
+| Plain JavaScript, no framework, tests with `node:test` | no dependencies to update, fast to load | more hand-written UI code |
+| One codebase for PWA and Electron | the same tested logic everywhere | the Electron installer is about 80 MB because it bundles Chromium |
+| Leitner with fixed intervals (0, 1, 3, 7, 14 days) | easy to understand and predict | less efficient than adaptive schedulers such as SM-2 or FSRS |
+| Rule-based tolerant check, final grade by you | transparent and predictable | typos and synonyms count as wrong unless you override |
+| Card identity = front + back | fixing a note or re-importing keeps progress | editing the front or back starts that card from scratch |
+
+<details>
+<summary><b>Why these design choices (deeper dive)</b></summary>
+
+- **Offline-first and local-first.** For a study tool the network is a failure point, and personal decks are personal data. Keeping everything local removes a backend, accounts and a privacy policy; backup and restore covers the main risk (data loss).
+- **Logic separated from the interface.** `src/core/` has no DOM access, so the parts that can be quietly wrong (parsing, checking, scheduling, backup validation) are unit-tested on three operating systems in CI, while the UI stays thin.
+- **Leitner before an adaptive algorithm.** Fixed boxes make the behaviour easy to explain and test. Adaptive schedulers (SM-2, FSRS) need a review history and parameter fitting to pay off; they are a natural later step once statistics exist.
+- **Human grade after an automatic check.** A rule-based checker will always miss some right answers. Letting the learner confirm keeps the schedule honest without a language model.
+- **Electron now, Tauri next.** Electron is the most mature path to a working Windows installer; Tauri would cut size and memory with the same `src/`, at the cost of depending on the system WebView.
+</details>
 
 ## Install
 
@@ -106,6 +155,24 @@ Not done yet, in order of priority:
 2. **macOS (and Linux) installer.**
 3. **Signed installer**, only if the app is distributed to others, to remove the SmartScreen warning.
 4. Statistics over time, deck sync, decks generated from notes with an LLM.
+
+## How to cite
+
+If you reuse the code or the answer-checking rules (for a talk, a report or a paper), please cite this repository. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX; the plain form is:
+
+> Sorrentino, E. (2026). *flashcard-pwa* (Version 0.1.1) [Computer software]. https://github.com/elenasorrentino10/flashcard-pwa
+
+```bibtex
+@software{sorrentino_flashcard_pwa_2026,
+  author  = {Sorrentino, Elena},
+  title   = {Flashcard (flashcard-pwa): offline flashcards with your own decks, tolerant answer checking and Leitner spaced repetition, as a PWA and a desktop app},
+  year    = {2026},
+  version = {0.1.1},
+  url     = {https://github.com/elenasorrentino10/flashcard-pwa}
+}
+```
+
+The MIT licence already requires attribution: keep the copyright and licence notice when you reuse the code.
 
 ## License
 
