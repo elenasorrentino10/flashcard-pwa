@@ -4,19 +4,21 @@
 
 > **Status: v0.1.** Complete and tested for this version. Limits and next steps are listed below.
 
-**The problem:** reviewing any subject with flashcards, using your own decks, offline and without an account.
+**Review any subject with your own flashcard decks, offline and without an account.** In Type mode the answer check ignores case, punctuation, a leading article or "to", and accepts either form of "a / b", but a wrong word is still wrong.
+
+![Type mode on the phrasal-verbs sample deck: "to turn off" and "CALL OFF" are accepted, "grow in" is not](docs/type-mode.gif)
+
+*Recorded from the app in `src/` by [`scripts/record_demo.py`](scripts/record_demo.py), with a fixed random seed; what is typed follows fixed rules, not hand-picked cards.*
 
 **Try it online:** https://elenasorrentino10.github.io/flashcard-pwa/ (works in the browser; in Chrome or Edge you can also install it as an app).
 
-![Home screen with the decks](docs/home.png)
-
-| Review in Type mode | Deck editor |
+| Home: your decks and today's reviews | Deck editor: one card per line, front\|back\|note |
 |---|---|
-| ![Card flipped after a typed answer](docs/study.png) | ![Editor with cards written as front\|back\|note](docs/editor.png) |
+| ![Home screen with the decks](docs/home.png) | ![Editor with cards written as front\|back\|note](docs/editor.png) |
 
 It started as a small page I built to study English vocabulary. This version is generic: you create the decks. The interface is in Italian.
 
-## Key terms, one line each
+## Words used in this README
 
 | Term | What it means here |
 |---|---|
